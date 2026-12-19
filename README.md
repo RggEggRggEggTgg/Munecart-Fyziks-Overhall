@@ -2,8 +2,8 @@
 Minecraft Java 1.20.1, Fabric Loader, Fabric API, Java 17.
 
 ## Settings
-Use these commands with cheats enabled or operator permissions:
-- /minecartphysics
+Anyone can check settings with `/minecartphysics check` (or `/minecartphysics`). Only the world host can change settings, even if other players have operator permissions. On a dedicated server without a singleplayer host, these changes are unavailable.
+- /minecartphysics check
 - /minecartphysics speed 40
 - /minecartphysics acceleration 2
 - /minecartphysics loss 0.5
