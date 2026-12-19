@@ -7,6 +7,9 @@
   "entrypoints": {
     "main": [
       "com.minecartphysics.Physics"
+    ],
+    "client": [
+      "com.minecartphysics.CartCamera"
     ]
   },
   "mixins": [
