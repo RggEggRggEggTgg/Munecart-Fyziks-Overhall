@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class CartMixin extends Entity {
  protected CartMixin(EntityType<?> type, World world) { super(type, world); }
  @Inject(method="getMaxSpeed", at=@At("HEAD"), cancellable=true)
- private void speed(CallbackInfoReturnable<Double> cir) { if (!getWorld().isClient) cir.setReturnValue(Physics.maxSpeed/20.0); }
+ private void speed(CallbackInfoReturnable<Double> cir) { if (!getWorld().isClient && Physics.maxSpeed >= 0) cir.setReturnValue(Physics.maxSpeed/20.0); }
  @Inject(method="tick", at=@At("TAIL"))
  private void tickPhysics(CallbackInfo ci) {
   if(getWorld().isClient) return;
@@ -30,10 +30,10 @@ public abstract class CartMixin extends Entity {
   boolean powered=state.isOf(Blocks.POWERED_RAIL)&&state.get(PoweredRailBlock.POWERED);
   boolean brake=state.isOf(Blocks.POWERED_RAIL)&&!state.get(PoweredRailBlock.POWERED);
   double target=speed;
-  if(powered) target+=Physics.acceleration/400.0;
-  else if(!brake) target=Math.max(0,speed-Physics.loss/400.0);
+  if(powered && Physics.acceleration >= 0) target+=Physics.acceleration/400.0;
+  else if(!powered && !brake && Physics.loss >= 0) target=Math.max(0,speed-Physics.loss/400.0);
   if(!Physics.momentum && !powered && !brake) target=Math.max(0,target*0.95);
-  target=Math.min(target,Physics.maxSpeed/20.0);
+  if(Physics.maxSpeed >= 0) target=Math.min(target,Physics.maxSpeed/20.0);
   setVelocity(v.x*target/speed,v.y,v.z*target/speed);
  }
 }
